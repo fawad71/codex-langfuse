@@ -170,6 +170,8 @@ def cmd_status(args: argparse.Namespace) -> int:
     print(f"\nReady to trace: {'YES' if ready else 'no'}")
     if not ready and cfg.trace_enabled and not cfg.is_complete:
         print(f"  Missing: {', '.join(cfg.missing_fields())}")
+    if args.exit_zero:
+        return 0
     return 0 if ready else 1
 
 
